@@ -508,7 +508,7 @@ const genreCache={};
 try{const r=localStorage.getItem('movies-region');if(r)$('region').value=r;}catch(e){}
 
 const TITLES={anime:['Anime','Anime website directory. Click a name to look up its current website.'],movie:['Trending movies this week','Popular movies.'],tv:['Trending series this week','Popular series.'],manga:['Manga & Comics','Manga and comics reading links.'],apps:['Official Apps','Official streaming services and apps.']};
-const MANGA_LINKS=[['JJKaisen','https://jjkaisen.com/chapter/1/'],['Invincible Compendiums (Internet Archive)','https://archive.org/details/invincible-compendiums/Invincible%2C%20Vol.%202/page/n21/mode/2up'],['Read JJK Colored','https://readjjkcolored.com/'],['MangaDex','https://mangadex.org/search']];
+const MANGA_LINKS=[['MangaFire','https://mangafire.to/'],['JJKaisen','https://jjkaisen.com/chapter/1/'],['Invincible Compendiums (Internet Archive)','https://archive.org/details/invincible-compendiums/Invincible%2C%20Vol.%202/page/n21/mode/2up'],['Read JJK Colored','https://readjjkcolored.com/'],['MangaDex','https://mangadex.org/search']];
 const OFFICIAL_APPS=[['Netflix','https://www.netflix.com/'],['Prime Video','https://www.primevideo.com/'],['Hulu','https://www.hulu.com/'],['Disney+','https://www.disneyplus.com/'],['Max','https://www.max.com/'],['Apple TV+','https://tv.apple.com/'],['Paramount+','https://www.paramountplus.com/'],['Peacock','https://www.peacocktv.com/'],['Crunchyroll','https://www.crunchyroll.com/'],['YouTube','https://www.youtube.com/']];
 
 function norm(m,type){return{id:m.id,type:type,title:m.title||m.name||'',date:m.release_date||m.first_air_date||'',poster:m.poster_path?IMG+'w342'+m.poster_path:'',rating:m.vote_average||0};}
@@ -540,6 +540,14 @@ async function load(append){
       a.addEventListener('click',e=>{e.preventDefault();openApp(a.href);});
       a.innerHTML='<b>Way2Movies</b><span>Launch in browser ↗</span>';
       $('grid').appendChild(a);
+      const mangaFire=document.createElement('a');
+      mangaFire.className='card anime-link';
+      mangaFire.href='https://mangafire.to/';
+      mangaFire.target='_blank';
+      mangaFire.rel='noopener noreferrer';
+      mangaFire.addEventListener('click',e=>{e.preventDefault();openApp(mangaFire.href);});
+      mangaFire.innerHTML='<b>MangaFire</b><span>Launch in browser ↗</span>';
+      $('grid').appendChild(mangaFire);
       $('note').textContent='';
       $('more').hidden=true;
       return;
